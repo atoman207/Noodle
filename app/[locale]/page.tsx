@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMetadata(locale, "/", dict.meta.title, dict.meta.description);
+  return pageMetadata(locale, "/", dict.meta.title, dict.meta.description, dict.meta.ogTitle);
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,19 +26,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="hero">
         <div className="wrap-wide hero__inner">
           <div>
-            <p className="hero__lead">{dict.hero.lead}</p>
-            <h1>
-              <span>{dict.hero.line1}</span>
-              <span>{dict.hero.line2}</span>
-              <span className="red">{dict.hero.line3}</span>
-            </h1>
+            {L === "ja" && <h1 className="sr-only">原宿・竹下通りの24時間無人ラーメンコンビニ Noodle’s24</h1>}
+            <p className="hero__lead">
+              {L === "ja" ? (
+                <>
+                  原宿・竹下通りの
+                  <br className="u-sp" />
+                  24時間 無人ラーメンコンビニ
+                </>
+              ) : (
+                dict.hero.lead
+              )}
+            </p>
+            {L === "ja" ? (
+              <p className="hero__catch">
+                <span>{dict.hero.line1}</span>
+                <span>{dict.hero.line2}</span>
+                <span className="red">{dict.hero.line3}</span>
+              </p>
+            ) : (
+              <h1 className="hero__catch">
+                <span>{dict.hero.line1}</span>
+                <span>{dict.hero.line2}</span>
+                <span className="red">{dict.hero.line3}</span>
+              </h1>
+            )}
             <div className="hero__tags">
               <span className="hero__tag">{dict.hero.tag1}</span>
               <span className="hero__tag">{dict.hero.tag2}</span>
-            </div>
-            <div className="hero__tags">
-              <Link className="btn-yellow" href={localizedPath(L, "/visit")}>{dict.nav.visit}</Link>
-              <Link className="btn-white" href={localizedPath(L, "/how-to")}>{dict.nav.howto}</Link>
             </div>
           </div>
           <div className="hero__visual">
@@ -90,9 +105,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div>
             <span className="badge">{dict.concept.badge}</span>
             <h2 className="display" style={{ marginTop: 16, whiteSpace: "pre-line" }}>{dict.concept.title}</h2>
-            <p>{dict.concept.body}</p>
+            <p style={{ whiteSpace: "pre-line" }}>{dict.concept.body}</p>
             <p style={{ marginTop: 28 }}>
-              <Link className="btn-yellow" href={localizedPath(L, "/concept")}>{dict.concept.cta} ›</Link>
+              <Link className="btn-yellow" href={localizedPath(L, "/concept")}>{dict.concept.cta}</Link>
             </p>
           </div>
           <div className="circle-photo">
@@ -103,8 +118,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {dict.points.map((point) => (
             <article className="point-card" key={point.num}>
               <span className="num">{point.num}</span>
-              <h3>{point.title}</h3>
-              <p>{point.text}</p>
+              <h3 style={{ whiteSpace: "pre-line" }}>{point.title}</h3>
+              <p style={{ whiteSpace: "pre-line" }}>{point.text}</p>
             </article>
           ))}
         </div>
@@ -122,12 +137,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <article className="step" key={step.n}>
                 <div className="n">STEP {step.n}</div>
                 <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <p style={{ whiteSpace: "pre-line" }}>{step.text}</p>
               </article>
             ))}
           </div>
           <p className="center">
-            <Link className="btn-white" href={localizedPath(L, "/how-to")}>{dict.howto.cta} ›</Link>
+            <Link className="btn-white" href={localizedPath(L, "/how-to")}>{dict.howto.cta}</Link>
           </p>
         </div>
       </section>
@@ -156,10 +171,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
             <div>
               <div className="kicker">CUSTOMIZE WITH TOPPINGS</div>
-              <h3 className="display">{dict.menuHome.toppingTitle}</h3>
-              <p>{dict.menuHome.toppingText}</p>
+              <h3 className="display" style={{ whiteSpace: "pre-line" }}>{dict.menuHome.toppingTitle}</h3>
+              <p style={{ whiteSpace: "pre-line" }}>{dict.menuHome.toppingText}</p>
               <p style={{ marginTop: 20 }}>
-                <Link className="btn-yellow" href={localizedPath(L, "/menu")}>{dict.menuHome.cta} ›</Link>
+                <Link className="btn-yellow" href={localizedPath(L, "/menu")}>{dict.menuHome.cta}</Link>
               </p>
             </div>
           </div>
@@ -219,10 +234,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <img src="/images/logo-mark.webp" alt="" />
           <div>
             <div className="kicker-y">{dict.instagram.badge}</div>
-            <h2>{dict.instagram.title}</h2>
+            <h2 style={{ whiteSpace: "pre-line" }}>{dict.instagram.title}</h2>
             <p style={{ marginTop: 16 }}>
-              <a className="btn-yellow" href={stores.harajuku.instagramUrl} target="_blank" rel="noreferrer">
-                @noodles24_japan ›
+              <a className="btn-yellow" href={L === "ja" ? stores.asakusa.instagramUrl : stores.harajuku.instagramUrl} target="_blank" rel="noreferrer">
+                {L === "ja" ? "@noodles24_asakusa" : "@noodles24_japan"}
               </a>
             </p>
           </div>
@@ -241,7 +256,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div className="photo-frame">
                 <img src="/images/storefront.webp" alt="" />
               </div>
-              <p className="hint">{dict.accessHome.hint}</p>
+              <p className="hint" style={{ whiteSpace: "pre-line" }}>{dict.accessHome.hint}</p>
               <p style={{ marginTop: 12 }}>
                 <a className="btn-red" href={stores.harajuku.mapsUrl} target="_blank" rel="noreferrer">{dict.accessHome.maps}</a>
               </p>

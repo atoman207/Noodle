@@ -26,7 +26,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header className="l-header">
       <div className="l-header__inner">
         <Link href={localizedPath(locale)} className="l-header__logo">
-          <img src="/images/logo-mark.webp" alt="" width={48} height={48} />
+          <img src="/images/logo-mark.webp" alt="" width={600} height={600} />
           <span>
             <span className="l-header__logo-name">Noodle’s24</span>
             <span className="l-header__logo-sub">
@@ -34,7 +34,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </span>
           </span>
         </Link>
-        <nav aria-label="Global">
+        <nav aria-label={locale === "ja" ? "グローバルナビゲーション" : "Global"}>
           <ul className="gnav__list">
             {items.map(([href, key, en]) => (
               <li key={key}>
@@ -63,11 +63,22 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             ))}
           </select>
         </label>
-        <a className="ig-btn desktop" href={site.instagram} target="_blank" rel="noreferrer">
+        <a className="ig-btn desktop" href={site.instagram} target="_blank" rel="noopener noreferrer">
+          <svg className="ig-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm11 1.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2z" />
+          </svg>
           Instagram
         </a>
-        <button className="hamburger" type="button" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
-          {open ? "×" : "☰"}
+        <button
+          className={`hamburger${open ? " is-open" : ""}`}
+          type="button"
+          aria-label={locale === "ja" ? (open ? "メニューを閉じる" : "メニューを開く") : open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="hamburger__bar" />
+          <span className="hamburger__bar" />
+          <span className="hamburger__bar" />
         </button>
       </div>
       {open && (

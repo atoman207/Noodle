@@ -10,7 +10,7 @@ export const newsItems: NewsItem[] = [
     slug: "asakusa-opening",
     date: "2026.10.31",
     title: {
-      ja: "Noodle's24浅草店 オープン予定",
+      ja: "Noodle's24浅草店　オープン予定",
       en: "Noodle’s24 Asakusa opening",
       zh: "Noodle’s24浅草店开业",
       "zh-hant": "Noodle’s24淺草店開幕",

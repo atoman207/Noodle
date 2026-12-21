@@ -70,10 +70,10 @@ export type Dictionary = {
 
 const ja: Dictionary = {
   meta: {
-    title: "原宿・竹下通りの24時間無人ラーメンコンビニ｜Noodle’s24",
+    title: "原宿・竹下通りの24時間無人ラーメンコンビニ｜Noodle’s24（ヌードルズ24）原宿 누들스24｜ラーメンコンビニ",
     description:
-      "原宿・竹下通りと浅草にある24時間の無人ラーメンコンビニ。韓国・日本のラーメンを選び、トッピングして、自分でつくって食べられます。外国人旅行者にもわかりやすい多言語ガイド付き。",
-    ogTitle: "Create Your Own Ramen in Harajuku | Noodle’s24",
+      "原宿・竹下通りのNoodle’s24は、24時間営業の無人ラーメンコンビニ。韓国・日本のインスタントラーメンを選び、トッピングを加えて店内で楽しめます。",
+    ogTitle: "原宿・竹下通りの24時間無人ラーメンコンビニ",
   },
   nav: {
     top: "トップ",
@@ -95,20 +95,20 @@ const ja: Dictionary = {
     tag2: "日本のラーメン",
     hours: "HOURS",
   },
-  marquee: "KOREAN RAMEN + JAPANESE RAMEN + OPEN 24 HOURS + HARAJUKU + 라면 편의점 + ASAKUSA + SELF-SERVICE RAMEN +",
+  marquee: "KOREAN RAMEN ✦ JAPANESE RAMEN ✦ OPEN 24 HOURS ✦ HARAJUKU ✦ 라면 편의점 ✦ ",
   news: { badge: "NEWS", title: "お知らせ", more: "お知らせ一覧へ" },
   tv: { title: "めざましテレビで紹介されました", open: "紹介動画を開く" },
   concept: {
     badge: "CONCEPT",
     title: "韓国っぽい、\n日本のラーメン体験。",
-    body: "韓国で見た、あの「ラーメンコンビニ」。それを日本で。最初の場所は、原宿です。棚いっぱいのラーメンから好きな一杯を選んで、トッピングを足して、自分だけのスタイルに。Noodle’s24は、24時間いつでも立ち寄れる無人のラーメンコンビニです。",
+    body: "韓国で見た、あの「ラーメンコンビニ」。\nそれを日本で。最初の場所は、原宿です。\n棚いっぱいのラーメンから好きな一杯を選んで、\nトッピングを足して、自分だけのスタイルに。\nNoodle’s24は、24時間いつでも立ち寄れる\n無人のラーメンコンビニです。",
     cta: "コンセプトを見る",
   },
   points: [
-    { num: "01", title: "24時間営業", text: "朝ごはんにも、夜中の一杯にも。無人店舗なので、いつでもどうぞ。" },
-    { num: "02", title: "20種類以上のラーメン", text: "韓国・日本のインスタントラーメンが揃います。" },
-    { num: "03", title: "トッピングでカスタム", text: "好きな具材を足して、自分だけの一杯に仕上げます。" },
-    { num: "04", title: "旅行者にもやさしく", text: "海外からの旅行者の方も、ラーメン好きの方も気軽に。" },
+    { num: "01", title: "24時間営業", text: "朝ごはんにも、夜中の一杯にも。\n無人店舗なので、いつでもどうぞ。" },
+    { num: "02", title: "20種類以上の\nラーメン", text: "韓国・日本の\nインスタントラーメンが揃います。" },
+    { num: "03", title: "トッピングでカスタム", text: "好きな具材を足して、\n自分だけの一杯に仕上げます。" },
+    { num: "04", title: "旅行者にもやさしく", text: "海外からの旅行者の方も、\nラーメン好きの方も気軽に。" },
   ],
   howto: {
     badge: "HOW TO",
@@ -116,8 +116,8 @@ const ja: Dictionary = {
     lead: "Pick your noodles. Add your toppings. Make it your way.",
     cta: "楽しみ方を見る",
     steps: [
-      { n: "1", title: "ラーメンを選ぶ", text: "棚に並んだ20種類以上の中から、今日の気分の一杯を。" },
-      { n: "2", title: "トッピングを足す", text: "好きな具材を足して、自分好みにカスタム。" },
+      { n: "1", title: "ラーメンを選ぶ", text: "棚に並んだ20種類以上の中から、\n今日の気分の一杯を。" },
+      { n: "2", title: "トッピングを足す", text: "好きな具材を足して、\n自分好みにカスタム。" },
       { n: "3", title: "お会計", text: "キャッシュレスでお支払い。" },
       { n: "4", title: "つくって食べる", text: "専用の調理機でつくって、店内で楽しめます。" },
     ],
@@ -129,15 +129,15 @@ const ja: Dictionary = {
     koreanText: "辛ラーメン、ジンラーメン、ユッケジャンラーメンなど、韓国の定番から話題の味まで。",
     japanese: "日本のラーメン",
     japaneseText: "日本で親しまれているインスタントラーメン。",
-    toppingTitle: "トッピングで自分だけの一杯に",
-    toppingText: "組み合わせは自由。いつもの一杯も、ひと工夫で新しい味に。",
+    toppingTitle: "トッピングで\n自分だけの一杯に",
+    toppingText: "組み合わせは自由。\nいつもの一杯も、ひと工夫で新しい味に。",
     cta: "メニューを見る",
   },
   instagram: { badge: "INSTAGRAM", title: "新しいラーメンの入荷やイベントはInstagramで" },
   accessHome: {
     badge: "ACCESS",
     title: "店舗情報",
-    hint: "竹下通りから角を曲がって、少しだけ歩いたところ。",
+    hint: "竹下通りから角を曲がって、\n少しだけ歩いたところ。",
     maps: "Googleマップで開く",
   },
   visit: {

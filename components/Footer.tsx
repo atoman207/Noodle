@@ -20,17 +20,29 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="wrap l-footer__inner">
         <div className="l-footer__brand">
           <div className="l-footer__logo">
-            <img src="/images/logo-full.webp" alt="Noodle’s24" />
+            <img src="/images/logo-full.webp" alt={locale === "ja" ? "Noodle’s24 ラーメンコンビニ" : "Noodle’s24"} />
           </div>
           <address>
-            {stores.harajuku.addressJa}
-            <br />
-            {stores.asakusa.addressJa}
-            <br />
-            {dict.footerHours}
+            {locale === "ja" ? (
+              <>
+                〒150-0001
+                <br />
+                東京都渋谷区神宮前1丁目7番6号
+                <br />
+                {dict.footerHours}
+              </>
+            ) : (
+              <>
+                {stores.harajuku.addressEn}
+                <br />
+                {stores.asakusa.addressEn}
+                <br />
+                {dict.footerHours}
+              </>
+            )}
           </address>
         </div>
-        <nav>
+        <nav aria-label={locale === "ja" ? "フッターナビゲーション" : "Footer"}>
           <ul className="l-footer__list">
             {links.map(([href, label]) => (
               <li key={href}>

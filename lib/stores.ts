@@ -22,7 +22,7 @@ export const stores: Record<StoreId, Store> = {
     id: "harajuku",
     slug: "harajuku",
     name: {
-      ja: "Noodle’s24 原宿店",
+      ja: "Noodle’s24（ヌードルズ24）原宿 누들스24｜ラーメンコンビニ",
       en: "Noodle’s24 Harajuku",
       zh: "Noodle’s24 原宿店",
       "zh-hant": "Noodle’s24 原宿店",
